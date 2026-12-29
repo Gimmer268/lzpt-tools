@@ -42,6 +42,9 @@ removed.
    — corrected `r2` branching and the unverified eight-byte candidate.
 8. [`docs/PrintStructor-SWD恢复仓库-评估与下一步-20261227.md`](docs/PrintStructor-SWD恢复仓库-评估与下一步-20261227.md)
    — how to obtain the missing runtime evidence with SWD.
+9. [`docs/firmware-platform/README.md`](docs/firmware-platform/README.md)
+   — earlier update-container, updater, partition, diagnostic-light and
+   flash-safety records, with historical status corrected inline.
 
 ## Evidence labels
 
