@@ -3,6 +3,27 @@
 Encoder **and** in-place editor for Sony camera **LZPT** images — the piece that
 was missing from every public tool.
 
+> **CRITICAL HARDWARE-STRUCTURE WARNING (2026-12-29).** Software round-trip
+> decoding is not sufficient to prove a repacked `nflasha15` is bootable.
+> Independent hardware-tested CXD90014 work reports that the LDEC expects
+> each 64 KiB page as **16 independent 4096-byte substreams**, with `0x0F`
+> literal fallback when a 4096-byte piece cannot compress smaller. A single
+> `0xF0` stream for the whole 64 KiB page can decode in software yet fail on
+> the camera with `-EIO`. The current `lzpt.py pack()` path emits one packed
+> stream per 64 KiB block and has only been software-round-trip tested.
+> **Do not flash its output.** `lzpt_inplace.py` preserves the original stream
+> layout and is unaffected by this warning. See
+> [External scan 2026-12-29](research/docs/external-scan-20261229.md) and the
+> independent source below.
+
+The 16×4 KiB LDEC constraint is documented by
+[`highscrren-dotcom/cxd90014-a6000-mods`](https://github.com/highscrren-dotcom/cxd90014-a6000-mods)
+and its CXD90014 report in
+[`ma1co/Sony-PMCA-RE#778`](https://github.com/ma1co/Sony-PMCA-RE/issues/778).
+It was demonstrated on an A6000, not yet independently on this project's
+ILCE-7RM2, but all CXD90014 flashing should remain blocked until an encoder
+passes that hardware layout check.
+
 An LZPT (magic `TPZL`) image is a flash-partition image split into 64 KiB
 blocks, each compressed as one or more LZ77 streams. Sony ships several camera
 partitions this way (`nflasha3` = the imaging side, `nflasha7`, `nflasha15`, …).

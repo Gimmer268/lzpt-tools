@@ -11,7 +11,8 @@ included.
 
 | Area | Status | Evidence |
 |---|---|---|
-| LZPT decode / encode / alignment | implemented and verified | `lzpt.py`, `lzpt_inplace.py`, `VERIFICATION.md` |
+| LZPT decode / in-place edit | implemented and software-verified | `lzpt.py unpack/check`, `lzpt_inplace.py`, `VERIFICATION.md` |
+| LZPT full recompression | **quarantined for flashing** | software round-trip passes, but current monolithic stream layout conflicts with independent CXD90014 16×4 KiB LDEC hardware evidence; see `research/docs/external-scan-20261229.md` |
 | Normal-system adjustment IPC | working | JNI UIPC probe received synchronized `G_CHK_CMP` / `G_CHK_ERR_PRM` replies on the camera |
 | Fixed hot pixels in idle live view | reproduced and narrowed | 39 persistent hot clusters at extreme gain; 36 disappear during stable half-press and return after release |
 | Exact idle defect table / data path | open | static call graph narrowed; runtime call not yet observed |

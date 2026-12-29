@@ -45,6 +45,9 @@ removed.
 9. [`docs/firmware-platform/README.md`](docs/firmware-platform/README.md)
    — earlier update-container, updater, partition, diagnostic-light and
    flash-safety records, with historical status corrected inline.
+10. [`docs/external-scan-20261229.md`](docs/external-scan-20261229.md)
+    — newer public A7R2/A6000/A5100 projects and the critical CXD90014
+    16×4 KiB LDEC constraint.
 
 ## Evidence labels
 

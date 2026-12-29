@@ -1,5 +1,14 @@
 # The invariants an LZPT image has to satisfy
 
+> **2026-12-29 hardware caveat.** The invariants below are necessary but are
+> not a complete bootability proof for newly compressed pages. Independent
+> CXD90014 hardware work reports that each 64 KiB `nflasha15` page must
+> contain 16 independent 4096-byte LDEC substreams with `0x0F` fallback.
+> `lzpt.py pack()` currently emits a monolithic stream and must not be
+> flashed. Preserving the original bytes/layout with `lzpt_inplace.py` avoids
+> creating new streams. See
+> [external scan](research/docs/external-scan-20261229.md).
+
 Two rules decide whether a repacked LZPT (`TPZL`) image is bootable. The first
 one is enforced by the camera and getting it wrong bricks the body; the second
 one is not enforced by anything, but it is what makes an interrupted flash
