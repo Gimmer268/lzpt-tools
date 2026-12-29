@@ -30,9 +30,26 @@ The packer needs a 16×4 KiB substream encoder, `0x0F` fallback per substream,
 and worst-case sector validation before it can again be described as
 hardware-valid.
 
-The evidence is on A6000, not yet reproduced on our A7R2. The hardware driver
-and `nflasha15` container family are shared CXD90014 evidence, so caution
-applies immediately across this repository.
+The original hardware report was on A6000. A direct host audit subsequently
+confirmed the same layout in all four target A7R2 stock containers, so this is
+no longer only an inference from a sibling model.
+
+### Host follow-up: the A7R2 stock containers confirm the same layout
+
+Direct inspection of the A7R2 FW4.01 containers with
+`tools/audit_substreams.py` found:
+
+| image | pages | every page | decoded substreams | `0xF0` | `0x0F` | max encoded |
+|---|---:|---:|---:|---:|---:|---:|
+| `nflasha3` | 418 | 16×4096 B | 6688 | 6624 | 64 | 63488 |
+| `nflasha7` | 99 | 16×4096 B | 1584 | 1542 | 42 | 64000 |
+| `nflasha15` | 2727 | 16×4096 B | 43632 | 38417 | 5215 | 66048 |
+| `nflasha16` | 2442 | 16×4096 B | 39072 | 36493 | 2579 | 66048 |
+
+There were zero non-16×4096 pages and zero pages above 129 sectors. Thus the
+hardware LDEC layout constraint is no longer merely inferred from A6000: it is
+independently confirmed in the target A7R2 firmware. `lzpt.py pack()` is
+definitely not hardware-compatible in its current form.
 
 Other useful A6000 findings from the same project:
 
@@ -62,6 +79,15 @@ This is the most substantial public full-system emulator for this SoC family.
 No A7R2 machine exists in the repository. It could accelerate an A7R2 port by
 reusing CXD90014 CPU/NAND/display models, but A7R2 sensor/readout, firmware
 addresses, WBI and DFE/DDC paths still require model-specific work.
+
+Follow-up on 2026-12-30 also confirmed
+[`Kagander/a6k-emulator`](https://github.com/Kagander/a6k-emulator), an Apple
+Silicon branch built from `voxivoid/a6000-qemu`. Its README reports unmodified
+A6000 3.21 reaching shooting menus, simulated live view, 6000×4000 JPEG/ARW
+capture, continuous shooting, playback, Android apps, a root shell and GDB.
+Movie recording, lens, real sensor, Wi-Fi and NFC remain unmodeled. This is
+again A6000-only, but it is a much more complete execution environment than a
+few function harnesses.
 
 The small emulators in this repository (`zit_output_matrix_emu.py` and
 `zit_row_pack_emu.py`) are function-level checks, not full camera emulators.
@@ -120,6 +146,14 @@ Because public code/evidence is limited and the snapshot has only two commits,
 treat its mappings as leads to reproduce, not independently verified facts.
 
 ## 5. Other ecosystem signals
+
+- [`Ueky2000/sony-a7r-cfw`](https://github.com/Ueky2000/sony-a7r-cfw) reports
+  a hardware-verified **first-generation ILCE-7R** (not A7R2) custom firmware
+  v3.36 based on official 3.20. It injects native interval shooting, minimum
+  shutter speed, extended/BULB shutter modes and playback controls through
+  UXC/native libraries plus two in-place `av-cam.bin` TPZL blocks. This proves
+  substantial native CFW on the older CXD90014 A7R, but model addresses,
+  sensor, settings and boot layout cannot be transplanted to A7R2.
 
 - [`zxx1201/recipe-lab-cn-mod`](https://github.com/zxx1201/recipe-lab-cn-mod)
   is a heavily modified A7R2 PMCA app for key layout, playback and hardware

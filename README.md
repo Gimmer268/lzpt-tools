@@ -3,7 +3,7 @@
 Encoder **and** in-place editor for Sony camera **LZPT** images — the piece that
 was missing from every public tool.
 
-> **CRITICAL HARDWARE-STRUCTURE WARNING (2026-12-29).** Software round-trip
+> **CRITICAL HARDWARE-STRUCTURE WARNING (confirmed on A7R2, 2026-12-30).** Software round-trip
 > decoding is not sufficient to prove a repacked `nflasha15` is bootable.
 > Independent hardware-tested CXD90014 work reports that the LDEC expects
 > each 64 KiB page as **16 independent 4096-byte substreams**, with `0x0F`
@@ -20,9 +20,12 @@ The 16×4 KiB LDEC constraint is documented by
 [`highscrren-dotcom/cxd90014-a6000-mods`](https://github.com/highscrren-dotcom/cxd90014-a6000-mods)
 and its CXD90014 report in
 [`ma1co/Sony-PMCA-RE#778`](https://github.com/ma1co/Sony-PMCA-RE/issues/778).
-It was demonstrated on an A6000, not yet independently on this project's
-ILCE-7RM2, but all CXD90014 flashing should remain blocked until an encoder
-passes that hardware layout check.
+The A6000 project supplied the hardware failure report. The host then audited
+four stock ILCE-7RM2 containers locally: every one of 5,686 pages is exactly
+16 decoded 4096-byte substreams, and the largest encoded page is exactly
+129×512 bytes. Thus the layout is now confirmed on our target A7R2 as well.
+Run [`tools/audit_substreams.py`](tools/audit_substreams.py) to reproduce it.
+All CXD90014 flashing should remain blocked until `pack()` emits this layout.
 
 An LZPT (magic `TPZL`) image is a flash-partition image split into 64 KiB
 blocks, each compressed as one or more LZ77 streams. Sony ships several camera

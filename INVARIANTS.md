@@ -1,9 +1,11 @@
 # The invariants an LZPT image has to satisfy
 
-> **2026-12-29 hardware caveat.** The invariants below are necessary but are
+> **2026-12-30 hardware caveat (confirmed on ILCE-7RM2).** The invariants below are necessary but are
 > not a complete bootability proof for newly compressed pages. Independent
 > CXD90014 hardware work reports that each 64 KiB `nflasha15` page must
 > contain 16 independent 4096-byte LDEC substreams with `0x0F` fallback.
+> All 2727 pages of A7R2 `nflasha15` and all 418/99/2442 pages of
+> `nflasha3/7/16` follow this rule. Use `tools/audit_substreams.py`.
 > `lzpt.py pack()` currently emits a monolithic stream and must not be
 > flashed. Preserving the original bytes/layout with `lzpt_inplace.py` avoids
 > creating new streams. See
