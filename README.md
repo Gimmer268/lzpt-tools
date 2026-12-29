@@ -22,6 +22,17 @@ runtime-tooling investigation, see **[A7R2-RESEARCH.md](A7R2-RESEARCH.md)**.
 That document separates camera-verified observations from static analysis,
 unverified candidates and retired dead ends.
 
+Public handoff materials:
+
+* [research/README.md](research/README.md) — full reading order, corrected
+  conclusions and links to the detailed notes;
+* [research/tools/README.md](research/tools/README.md) — firmware/PTP analysis
+  and emulator utilities;
+* [probes/uipc/README.md](probes/uipc/README.md) — the direct JNI probe that
+  successfully queried the camera-side adjustment service;
+* [PUBLICATION-MANIFEST.md](PUBLICATION-MANIFEST.md) — what is published and
+  what is deliberately withheld for privacy, copyright or safety.
+
 ## The rule: every block offset and size must be a multiple of 512
 
 Rebuilding an image re-compresses blocks, which changes their offsets and

@@ -1,0 +1,4 @@
+APP_ABI := armeabi
+APP_PLATFORM := android-10
+APP_STL := none
+NDK_TOOLCHAIN_VERSION := 4.9
