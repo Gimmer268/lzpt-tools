@@ -17,6 +17,11 @@ Existing public code can only *decode* them:
 
 This project adds the encoder, and documents the one rule it has to obey.
 
+For the broader, sanitized ILCE-7RM2 calibration/defect-correction and
+runtime-tooling investigation, see **[A7R2-RESEARCH.md](A7R2-RESEARCH.md)**.
+That document separates camera-verified observations from static analysis,
+unverified candidates and retired dead ends.
+
 ## The rule: every block offset and size must be a multiple of 512
 
 Rebuilding an image re-compresses blocks, which changes their offsets and
