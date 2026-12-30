@@ -48,6 +48,9 @@ unverified candidates and retired dead ends.
 
 Public handoff materials:
 
+* [SYSTEM-ARCHITECTURE.md](SYSTEM-ARCHITECTURE.md) — corrected A7R2 execution
+  architecture: Linux PREEMPT_RT, the μITRON-compatible LIRO task layer,
+  `av-cam.bin` ORIL v4 and the user-space pthread/UIPC side;
 * [research/README.md](research/README.md) — full reading order, corrected
   conclusions and links to the detailed notes;
 * [research/tools/README.md](research/tools/README.md) — firmware/PTP analysis

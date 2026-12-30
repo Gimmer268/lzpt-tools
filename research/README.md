@@ -7,6 +7,11 @@ reproducing or extending the work.
 
 ## What is solid
 
+- Corrected execution architecture (2026-12-30): stock A7R2 evidence shows a
+  Linux 3.0.27 `PREEMPT RT` host, Sony's `liro.ko` μITRON-compatible task layer
+  carried by real-time kernel threads, and `av-cam.bin` as an ORIL v4 image
+  loaded and entered by LIRO. User-space OSAL is backed by pthreads. See
+  [`../SYSTEM-ARCHITECTURE.md`](../SYSTEM-ARCHITECTURE.md).
 - LZPT 512-byte alignment and in-place editing: see the repository root.
 - Sony `GetAllExtDevicePropInfo` snapshots and decoded fields: the public PTP
   data exposes no active defect-table selector.
@@ -27,25 +32,28 @@ removed.
 ## Reading order
 
 1. [`../A7R2-RESEARCH.md`](../A7R2-RESEARCH.md) — public executive summary.
-2. [`docs/HANDOFF-主线进度与防幻觉-20261216.md`](docs/HANDOFF-主线进度与防幻觉-20261216.md)
+2. [`../SYSTEM-ARCHITECTURE.md`](../SYSTEM-ARCHITECTURE.md) — the authoritative
+   correction to the old "bare-metal μITRON" shorthand, with the Linux /
+   LIRO / ORIL / pthread evidence chain.
+3. [`docs/HANDOFF-主线进度与防幻觉-20261216.md`](docs/HANDOFF-主线进度与防幻觉-20261216.md)
    — detailed lab handoff. It contains the later correction that `mode=1`
    does not imply the long-exposure DDC branch.
-3. [`docs/坏点校准调查-20261212.md`](docs/坏点校准调查-20261212.md) — initial
+4. [`docs/坏点校准调查-20261212.md`](docs/坏点校准调查-20261212.md) — initial
    calibration investigation and negative experiments.
-4. [`docs/A7R2-ZIT逆向进展-20261215.md`](docs/A7R2-ZIT逆向进展-20261215.md)
+5. [`docs/A7R2-ZIT逆向进展-20261215.md`](docs/A7R2-ZIT逆向进展-20261215.md)
    — static manager/bank analysis and real-code emulator results.
-5. [`docs/索尼校准软件与ZIT服务证据.md`](docs/索尼校准软件与ZIT服务证据.md)
+6. [`docs/索尼校准软件与ZIT服务证据.md`](docs/索尼校准软件与ZIT服务证据.md)
    — service command names, UIPC history and completed-callback findings.
-6. The dated `GEMINI-回传-*.md` files — narrow independent analyses. The host
+7. The dated `GEMINI-回传-*.md` files — narrow independent analyses. The host
    later corrected parts of them; use the handoff as the final authority.
-7. [`docs/idle-ZIT第二槽分支修正与离线候选-20261227.md`](docs/idle-ZIT第二槽分支修正与离线候选-20261227.md)
+8. [`docs/idle-ZIT第二槽分支修正与离线候选-20261227.md`](docs/idle-ZIT第二槽分支修正与离线候选-20261227.md)
    — corrected `r2` branching and the unverified eight-byte candidate.
-8. [`docs/PrintStructor-SWD恢复仓库-评估与下一步-20261227.md`](docs/PrintStructor-SWD恢复仓库-评估与下一步-20261227.md)
+9. [`docs/PrintStructor-SWD恢复仓库-评估与下一步-20261227.md`](docs/PrintStructor-SWD恢复仓库-评估与下一步-20261227.md)
    — how to obtain the missing runtime evidence with SWD.
-9. [`docs/firmware-platform/README.md`](docs/firmware-platform/README.md)
+10. [`docs/firmware-platform/README.md`](docs/firmware-platform/README.md)
    — earlier update-container, updater, partition, diagnostic-light and
    flash-safety records, with historical status corrected inline.
-10. [`docs/external-scan-20261229.md`](docs/external-scan-20261229.md)
+11. [`docs/external-scan-20261229.md`](docs/external-scan-20261229.md)
     — newer public A7R2/A6000/A5100 projects and the critical CXD90014
     16×4 KiB LDEC constraint.
 
@@ -63,6 +71,22 @@ proven”, or “in-place logs prove cache failure” are retracted. Point count
 from different exposure/temperature conditions were contaminated by noise.
 
 ## Main conclusions
+
+### Execution architecture
+
+- The A7R2 is not a bare-metal μITRON camera. Its host is Linux 3.0.27 with
+  `PREEMPT RT`. Sony's `liro.ko` kernel module supplies the actual
+  μITRON-compatible task/synchronization/timing layer and carries tasks as
+  Linux kernel threads.
+- `liro.ko` reads and validates the ORIL v4 `av-cam.bin` image and enters its
+  pre-entry and main entry. `av-cam.bin` is therefore a LIRO-hosted imaging
+  image, not an ELF user process and not a raw standalone RTOS kernel.
+- `im.elf` and libraries such as `libObj.so` are Linux user-space components.
+  `libosal_utm.so` backs OSAL threads with pthreads; the matching kernel
+  module uses kernel threads. User-side UIPC reaches the imaging/adjustment
+  side through Sony's normal service boundary.
+- The old "ARM + bare-metal μITRON" label in historical documents is
+  retracted. See [`../SYSTEM-ARCHITECTURE.md`](../SYSTEM-ARCHITECTURE.md).
 
 ### Calibration and observations
 

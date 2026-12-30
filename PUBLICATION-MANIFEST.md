@@ -8,6 +8,9 @@ tools without device-private data.
 - LZPT encoder/decoder/in-place tools and their invariants;
 - MULTI-terminal measurements and verification records;
 - executive A7R2 research status;
+- the evidence-backed [`SYSTEM-ARCHITECTURE.md`](SYSTEM-ARCHITECTURE.md)
+  correction describing the Linux-hosted LIRO layer, `av-cam.bin` ORIL image
+  and user-space pthread/OSAL split;
 - detailed research notes in `research/docs`;
 - static/disassembly/emulation/PTP parsing tools in `research/tools`;
 - the tested direct-JNI UIPC v0.7 source and APK in `probes/uipc`;

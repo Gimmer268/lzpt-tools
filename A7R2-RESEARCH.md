@@ -1,6 +1,6 @@
 # ILCE-7RM2 (α7R II) research status
 
-Last reviewed: 2026-12-27.
+Last reviewed: 2026-12-30.
 
 This is a public, deliberately sanitized status report from an ongoing
 ILCE-7RM2 / CXD90014 investigation. It is not a flashing guide. Raw calibration
@@ -14,10 +14,39 @@ included.
 | LZPT decode / in-place edit | implemented and software-verified | `lzpt.py unpack/check`, `lzpt_inplace.py`, `VERIFICATION.md` |
 | LZPT full recompression | **quarantined for flashing** | software round-trip passes, but current monolithic stream layout conflicts with the 16×4 KiB layout confirmed in all four A7R2 stock containers; see `research/docs/external-scan-20261229.md` and `tools/audit_substreams.py` |
 | Normal-system adjustment IPC | working | JNI UIPC probe received synchronized `G_CHK_CMP` / `G_CHK_ERR_PRM` replies on the camera |
+| System architecture | corrected 2026-12-30 | Stock FW 4.01 evidence shows Linux 3.0.27 PREEMPT_RT, a μITRON-compatible `liro.ko` task layer carried by kernel threads, and an ORIL v4 `av-cam.bin`; see [`SYSTEM-ARCHITECTURE.md`](SYSTEM-ARCHITECTURE.md) |
 | Fixed hot pixels in idle live view | reproduced and narrowed | 39 persistent hot clusters at extreme gain; 36 disappear during stable half-press and return after release |
 | Exact idle defect table / data path | open | static call graph narrowed; runtime call not yet observed |
 | Firmware recovery | demonstrated | normal operation restored after repair; independent A7R2 SWD recovery is public |
 | SWD runtime observability | proven on the same model by an external project; not yet used for this defect investigation | [PrintStructor/sony-cxd90014-swd-recovery](https://github.com/PrintStructor/sony-cxd90014-swd-recovery) |
+
+## System architecture: correction to an earlier shorthand
+
+The imaging side is **not** a standalone bare-metal "ARM + μITRON" system.
+The A7R2 runs Linux 3.0.27 with `PREEMPT RT`; Sony's `liro.ko` kernel module
+then supplies a μITRON-compatible task layer whose tasks are carried by
+real-time Linux kernel threads. `liro.ko` reads and enters the ORIL v4
+`av-cam.bin` imaging image.
+
+User-space services are a second world: `im.elf` and libraries such as
+`libObj.so` use Linux glibc/pthreads and UIPC. The user-space
+`libosal_utm.so` backs OSAL threads with pthreads, while the kernel-side
+`osal_utm.ko` uses kernel threads.
+
+This is a hybrid architecture:
+
+```text
+Linux PREEMPT_RT
+  + LIRO μITRON-compatible task layer (kernel module)
+  + av-cam.bin ORIL v4
+  + user-space OSAL/pthreads and UIPC
+```
+
+It is neither a bare-metal RTOS nor a pure user-space Unix implementation.
+The complete evidence chain, binary facts and consequences for emulation and
+modification are in [`SYSTEM-ARCHITECTURE.md`](SYSTEM-ARCHITECTURE.md).
+Earlier documents that still say "ARM bare-metal μITRON" are historical and
+are superseded by that note.
 
 ## The calibration problem
 
@@ -188,12 +217,18 @@ documents the same ILCE-7RM2, SY-1058 board and FW 4.01:
 - it also forces the in-RAM Loader3 updater check without writing flash, then
   removes a boot-looping app with PMCA `updatershell`.
 
-This is the strongest route to the missing runtime evidence. With SWD one can
-set read-only execution breakpoints at `0x4370d8a8`, `0x43713640`,
-`0x4370f3d5` and `0x43721d10`, then compare idle, half-press and release.
-Those addresses are `av-cam` virtual addresses; direct AHB reads of physical
-RAM require page-table translation, while CPU instruction breakpoints can use
-the virtual addresses after the MMU.
+This is the strongest route to the missing runtime evidence. The candidate
+observation points include `0x4370d8a8`, `0x43713640`, `0x4370f3d5` and
+`0x43721d10`, compared across idle, half-press and release. Those addresses
+are `av-cam` virtual addresses; direct AHB reads of physical RAM require
+page-table translation, while CPU instruction breakpoints can use virtual
+addresses after the MMU.
+
+Runtime breakpoints are more invasive than they look: these functions execute
+in a real-time kernel/thread context. Halting a CPU can miss Vsync/frame
+deadlines, stall a driver lock or watchdog, or interrupt an in-flight storage
+write. Start with bounded read-only messages and non-halting observations;
+only then use one narrowly scoped breakpoint at a time.
 
 SWD probing can damage hardware through shorts or mechanical contact. The
 external project's verified recovery path and read-back checks should be
