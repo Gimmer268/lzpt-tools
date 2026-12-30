@@ -51,6 +51,8 @@ Public handoff materials:
 * [SYSTEM-ARCHITECTURE.md](SYSTEM-ARCHITECTURE.md) — corrected A7R2 execution
   architecture: Linux PREEMPT_RT, the μITRON-compatible LIRO task layer,
   `av-cam.bin` ORIL v4 and the user-space pthread/UIPC side;
+* [CLAIMS.md](CLAIMS.md) — confidence boundaries for architecture, AF
+  comparisons, fixed-pixel mechanisms, emulation, UIPC and SWD claims;
 * [research/README.md](research/README.md) — full reading order, corrected
   conclusions and links to the detailed notes;
 * [research/tools/README.md](research/tools/README.md) — firmware/PTP analysis

@@ -35,25 +35,27 @@ removed.
 2. [`../SYSTEM-ARCHITECTURE.md`](../SYSTEM-ARCHITECTURE.md) — the authoritative
    correction to the old "bare-metal μITRON" shorthand, with the Linux /
    LIRO / ORIL / pthread evidence chain.
-3. [`docs/HANDOFF-主线进度与防幻觉-20261216.md`](docs/HANDOFF-主线进度与防幻觉-20261216.md)
+3. [`../CLAIMS.md`](../CLAIMS.md) — confidence boundaries and withdrawn
+   extrapolations, including the A6300/R2 hardware-only AF claim.
+4. [`docs/HANDOFF-主线进度与防幻觉-20261216.md`](docs/HANDOFF-主线进度与防幻觉-20261216.md)
    — detailed lab handoff. It contains the later correction that `mode=1`
    does not imply the long-exposure DDC branch.
-4. [`docs/坏点校准调查-20261212.md`](docs/坏点校准调查-20261212.md) — initial
+5. [`docs/坏点校准调查-20261212.md`](docs/坏点校准调查-20261212.md) — initial
    calibration investigation and negative experiments.
-5. [`docs/A7R2-ZIT逆向进展-20261215.md`](docs/A7R2-ZIT逆向进展-20261215.md)
+6. [`docs/A7R2-ZIT逆向进展-20261215.md`](docs/A7R2-ZIT逆向进展-20261215.md)
    — static manager/bank analysis and real-code emulator results.
-6. [`docs/索尼校准软件与ZIT服务证据.md`](docs/索尼校准软件与ZIT服务证据.md)
+7. [`docs/索尼校准软件与ZIT服务证据.md`](docs/索尼校准软件与ZIT服务证据.md)
    — service command names, UIPC history and completed-callback findings.
-7. The dated `GEMINI-回传-*.md` files — narrow independent analyses. The host
+8. The dated `GEMINI-回传-*.md` files — narrow independent analyses. The host
    later corrected parts of them; use the handoff as the final authority.
-8. [`docs/idle-ZIT第二槽分支修正与离线候选-20261227.md`](docs/idle-ZIT第二槽分支修正与离线候选-20261227.md)
+9. [`docs/idle-ZIT第二槽分支修正与离线候选-20261227.md`](docs/idle-ZIT第二槽分支修正与离线候选-20261227.md)
    — corrected `r2` branching and the unverified eight-byte candidate.
-9. [`docs/PrintStructor-SWD恢复仓库-评估与下一步-20261227.md`](docs/PrintStructor-SWD恢复仓库-评估与下一步-20261227.md)
+10. [`docs/PrintStructor-SWD恢复仓库-评估与下一步-20261227.md`](docs/PrintStructor-SWD恢复仓库-评估与下一步-20261227.md)
    — how to obtain the missing runtime evidence with SWD.
-10. [`docs/firmware-platform/README.md`](docs/firmware-platform/README.md)
+11. [`docs/firmware-platform/README.md`](docs/firmware-platform/README.md)
    — earlier update-container, updater, partition, diagnostic-light and
    flash-safety records, with historical status corrected inline.
-11. [`docs/external-scan-20261229.md`](docs/external-scan-20261229.md)
+12. [`docs/external-scan-20261229.md`](docs/external-scan-20261229.md)
     — newer public A7R2/A6000/A5100 projects and the critical CXD90014
     16×4 KiB LDEC constraint.
 
@@ -87,6 +89,17 @@ from different exposure/temperature conditions were contaminated by noise.
   side through Sony's normal service boundary.
 - The old "ARM + bare-metal μITRON" label in historical documents is
   retracted. See [`../SYSTEM-ARCHITECTURE.md`](../SYSTEM-ARCHITECTURE.md).
+
+### Claim boundaries
+
+- The earlier statement that A6300 focus superiority is entirely hardware and
+  that no software is portable is withdrawn. File-size similarity and shared
+  names do not establish identical implementations; see [`../CLAIMS.md`](../CLAIMS.md).
+- Fixed bright clusters in PTP/JPEG live view and their reversible half-press
+  change are measured. The proposed Prelight/DDC explanation and the proposed
+  "automatic calibration" explanation for clean stills remain hypotheses.
+- Public-search negatives, emulator/recovery guarantees, UIPC scope and SWD
+  breakpoint feasibility are bounded in [`../CLAIMS.md`](../CLAIMS.md).
 
 ### Calibration and observations
 

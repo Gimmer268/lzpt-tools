@@ -11,6 +11,8 @@ tools without device-private data.
 - the evidence-backed [`SYSTEM-ARCHITECTURE.md`](SYSTEM-ARCHITECTURE.md)
   correction describing the Linux-hosted LIRO layer, `av-cam.bin` ORIL image
   and user-space pthread/OSAL split;
+- [`CLAIMS.md`](CLAIMS.md), a confidence register that records withdrawn
+  extrapolations and evidence boundaries;
 - detailed research notes in `research/docs`;
 - static/disassembly/emulation/PTP parsing tools in `research/tools`;
 - the tested direct-JNI UIPC v0.7 source and APK in `probes/uipc`;

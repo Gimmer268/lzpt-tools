@@ -7,6 +7,10 @@ ILCE-7RM2 / CXD90014 investigation. It is not a flashing guide. Raw calibration
 data, device-specific memory dumps, serial numbers and private logs are not
 included.
 
+Claims that are frequently overextended are tracked separately in
+[`CLAIMS.md`](CLAIMS.md). That register includes withdrawn conclusions from
+earlier notes.
+
 ## Status at a glance
 
 | Area | Status | Evidence |
@@ -55,8 +59,8 @@ operation, but device-specific calibration/mapping information was lost.
 
 Observed behaviour:
 
-- ordinary high-ISO still photographs are clean because the camera performs its
-  own calibration;
+- ordinary high-ISO still photographs are observed clean; automatic
+  calibration is a proposed explanation, not a proved cause;
 - idle high-ISO live view and video show fixed bright pixels;
 - the visible set changes gradually with ISO, but half-press is a discrete
   switch to a different defect-processing state;
@@ -66,8 +70,11 @@ Observed behaviour:
 - stable half-press removed 36 of those 39, and release restored the original
   set at the same coordinates.
 
-This rules out a simple global exposure change. The camera has a useful
-correction state during half-press, but idle live view does not retain it.
+The result is not explained by a simple global exposure change. Half-press
+switches the output pipeline or readout into another reversible state. Calling
+that state "Prelight/DDC correction missing from idle" is the leading
+hypothesis; gain/readout mode, DFE mode, display processing and table selection
+have not yet been separated.
 
 ## Sony extended-property snapshots
 
