@@ -6,6 +6,8 @@ tools without device-private data.
 ## Included
 
 - LZPT encoder/decoder/in-place tools and their invariants;
+- the short LZPT layout brief and reproducible examples in
+  [`LZPT-512-AND-SUBSTREAMS.md`](LZPT-512-AND-SUBSTREAMS.md);
 - MULTI-terminal measurements and verification records;
 - executive A7R2 research status;
 - the evidence-backed [`SYSTEM-ARCHITECTURE.md`](SYSTEM-ARCHITECTURE.md)

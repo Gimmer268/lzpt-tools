@@ -16,6 +16,9 @@ was missing from every public tool.
 > [External scan 2026-12-29](research/docs/external-scan-20261229.md) and the
 > independent source below.
 
+For a short standalone explanation with reproducible examples, see
+[LZPT-512-AND-SUBSTREAMS.md](LZPT-512-AND-SUBSTREAMS.md).
+
 The 16×4 KiB LDEC constraint is documented by
 [`highscrren-dotcom/cxd90014-a6000-mods`](https://github.com/highscrren-dotcom/cxd90014-a6000-mods)
 and its CXD90014 report in
